@@ -4,6 +4,8 @@ const express = require('express');
 const cors = require('cors');
 const authRoutes = require('./routes/auth');
 const inventoryRoutes = require('./routes/inventory');
+const billRoutes = require('./routes/bills');
+const dashboardRoutes = require('./routes/dashboard');
 
 
 const app = express();
@@ -13,6 +15,8 @@ app.use(express.json());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/inventory', inventoryRoutes);
+app.use('/api/bills', billRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 app.get('/api/ping', (req, res) => {
   res.json({ message: 'pong' });
