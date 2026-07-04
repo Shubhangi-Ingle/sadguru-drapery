@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const API = 'http://localhost:4000/api/inventory';
+const API = `${import.meta.env.VITE_API_URL}/api/inventory`;
 
 function authHeader() {
   return { headers: { Authorization: `Bearer ${sessionStorage.getItem('token')}` } };

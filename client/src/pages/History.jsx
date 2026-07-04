@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { generateInvoicePDF } from '../utils/pdf';
 
-const BILLS_API = 'http://localhost:4000/api/bills';
+const BILLS_API = `${import.meta.env.VITE_API_URL}/api/bills`;
 
 function authHeader() {
   return { headers: { Authorization: `Bearer ${sessionStorage.getItem('token')}` } };
